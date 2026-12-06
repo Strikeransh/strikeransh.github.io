@@ -386,6 +386,7 @@
             <div class="project-mark">01</div>
             <h3>Automated Snapshot Replication &amp; DR Retention</h3>
             <p class="project-intro">Designed and implemented Python disaster recovery automation across AWS and OCI. AWS Backup replicates snapshots to a DR region while AWS Lambda and OCI Functions capture resource configuration in an S3 bucket there. Recovery scripts read that configuration, restore resources from DR snapshots, create a load balancer, register backend servers, and map production IPs to DR IPs.</p>
+            <a class="btn btn-secondary" href="../dr-architecture/">View full DR architecture <span aria-hidden="true">↗</span></a>
             <div class="project-details">
               <div>
                 <h4 class="project-subhead">Workflow architecture</h4>
@@ -511,6 +512,5 @@
 
     document.querySelectorAll('.fade-up').forEach(element => observer.observe(element));
   </script>
-  <a class="open" href="../dr-architecture/">DR Architecture ↗</a>
 </body>
 </html>
