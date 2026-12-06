@@ -385,15 +385,15 @@
           <article class="panel project-card project-feature fade-up">
             <div class="project-mark">01</div>
             <h3>Automated Snapshot Replication &amp; DR Retention</h3>
-            <p class="project-intro">Designed and implemented an event-driven disaster recovery automation workflow to create volume snapshots at 30-minute intervals, transfer them to a designated DR region, and enforce a controlled retention policy. The solution was implemented across AWS and Oracle Cloud Infrastructure (OCI), using each platform’s native serverless and messaging services.</p>
+            <p class="project-intro">Designed and implemented Python disaster recovery automation across AWS and OCI. AWS Backup replicates snapshots to a DR region while AWS Lambda and OCI Functions capture resource configuration in an S3 bucket there. Recovery scripts read that configuration, restore resources from DR snapshots, create a load balancer, register backend servers, and map production IPs to DR IPs.</p>
             <div class="project-details">
               <div>
                 <h4 class="project-subhead">Workflow architecture</h4>
                 <div class="workflow" aria-label="Snapshot disaster recovery workflow">
-                  <div class="workflow-step"><strong>1 · Schedule</strong><span>A scheduled trigger initiates snapshot creation every 30 minutes.</span></div>
-                  <div class="workflow-step"><strong>2 · Capture</strong><span>A serverless function creates snapshots for the configured source volumes.</span></div>
-                  <div class="workflow-step"><strong>3 · Queue &amp; copy</strong><span>Snapshot tasks enter a queue; a worker function processes them and copies snapshots to the DR region.</span></div>
-                  <div class="workflow-step"><strong>4 · Retain</strong><span>Retention logic keeps the latest two DR copies per volume and removes older copies.</span></div>
+                  <div class="workflow-step"><strong>1 · Schedule</strong><span>Function 1 starts a backup every 30 minutes; completion events send snapshot IDs to Queue 1.</span></div>
+                  <div class="workflow-step"><strong>2 · Capture</strong><span>Function 2 copies each completed snapshot to DR and moves its ID from Queue 1 to Queue 2.</span></div>
+                  <div class="workflow-step"><strong>3 · Queue &amp; copy</strong><span>Copy completion invokes Function 3 to clear Queue 2 and start the next backup cycle.</span></div>
+                  <div class="workflow-step"><strong>4 · Retain</strong><span>Source snapshots expire after two hours; delayed snapshots are no longer needed for DR.</span></div>
                 </div>
               </div>
               <div>
@@ -402,7 +402,7 @@
                 <div class="platform-box"><strong>OCI implementation</strong><p>OCI scheduling trigger · OCI Functions · OCI Queue · Block Volume Backups · Cross-Region Copy</p></div>
               </div>
             </div>
-            <div class="project-outcome"><strong>Operational value:</strong> Reduced manual effort in recurring DR snapshot operations, separated snapshot creation from asynchronous copy processing, and applied a consistent two-copy-per-volume retention policy in the DR region. Queue-based processing also provides a clear point to monitor task status and handle unsuccessful copy operations.</div>
+            <div class="project-outcome"><strong>Operational value:</strong> Reduced manual effort in recurring DR snapshot operations, separated snapshot creation from asynchronous copy processing, and handled delayed snapshot copies through queue-based processing. Queue-based processing also provides a clear point to monitor task status and handle unsuccessful copy operations.</div>
             <div class="tags"><span class="tag">AWS</span><span class="tag">OCI</span><span class="tag">Lambda</span><span class="tag">OCI Functions</span><span class="tag">EventBridge Scheduler</span><span class="tag">SQS / OCI Queue</span><span class="tag">Snapshot Automation</span><span class="tag">Disaster Recovery</span></div>
           </article>
           <article class="panel project-card project-feature fade-up">
@@ -511,5 +511,6 @@
 
     document.querySelectorAll('.fade-up').forEach(element => observer.observe(element));
   </script>
+  <a class="open" href="../dr-architecture/">DR Architecture ↗</a>
 </body>
 </html>
