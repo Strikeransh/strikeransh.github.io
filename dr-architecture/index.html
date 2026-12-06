@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#08111f">
+  <meta name="theme-color" content="#f4f7fb">
   <meta name="description" content="Ashish Kumar — Disaster Recovery architecture with AWS Backup, Lambda, OCI Functions and 3-queue RPO < 1 hour solution">
   <title>Ashish Kumar | DR Architecture</title>
   <!-- Cloudflare Web Analytics -->
@@ -216,6 +216,7 @@
       .fade-up { opacity: 1; transform: none; }
     }
   </style>
+  <link rel="stylesheet" href="../theme.css">
 </head>
 <body>
   <header class="site-header">
@@ -310,15 +311,15 @@
             <title id="dr-flow-title">Disaster recovery backup copy workflow</title>
             <desc id="dr-flow-desc">Function 1 starts a backup every 30 minutes. A completion event sends the snapshot ID to Queue 1. Function 2 copies it to the DR region and moves the ID to Queue 2. A copy completion event invokes Function 3, which clears Queue 2 and starts the next cycle.</desc>
             <defs>
-              <linearGradient id="flow-line" x1="0" x2="1"><stop offset="0" stop-color="#55b8ff"/><stop offset="1" stop-color="#65e2e5"/></linearGradient>
-              <marker id="flow-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#65e2e5"/></marker>
+              <linearGradient id="flow-line" x1="0" x2="1"><stop offset="0" stop-color="var(--blue)"/><stop offset="1" stop-color="var(--cyan)"/></linearGradient>
+              <marker id="flow-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="var(--cyan)"/></marker>
             </defs>
             <path d="M180 88 H315 M435 88 H565 M685 88 H820" stroke="url(#flow-line)" stroke-width="3" marker-end="url(#flow-arrow)"/>
-            <g><rect x="25" y="38" width="170" height="100" rx="18" fill="#142a43" stroke="#55b8ff"/><circle cx="53" cy="66" r="16" fill="#55b8ff"/><text x="53" y="71" text-anchor="middle" font-size="14" font-weight="800" fill="#08111f">1</text><text x="110" y="77" text-anchor="middle" font-size="16" font-weight="700" fill="#edf4ff">Start backup</text><text x="110" y="103" text-anchor="middle" font-size="13" fill="#9aabc2">Function 1 · 30 min</text></g>
-            <g><rect x="300" y="38" width="170" height="100" rx="18" fill="#142a43" stroke="#65e2e5"/><circle cx="328" cy="66" r="16" fill="#65e2e5"/><text x="328" y="71" text-anchor="middle" font-size="14" font-weight="800" fill="#08111f">2</text><text x="385" y="77" text-anchor="middle" font-size="16" font-weight="700" fill="#edf4ff">Queue 1</text><text x="385" y="103" text-anchor="middle" font-size="13" fill="#9aabc2">Snapshot ID</text></g>
-            <g><rect x="550" y="38" width="170" height="100" rx="18" fill="#142a43" stroke="#55b8ff"/><circle cx="578" cy="66" r="16" fill="#55b8ff"/><text x="578" y="71" text-anchor="middle" font-size="14" font-weight="800" fill="#08111f">3</text><text x="635" y="77" text-anchor="middle" font-size="16" font-weight="700" fill="#edf4ff">DR copy</text><text x="635" y="103" text-anchor="middle" font-size="13" fill="#9aabc2">Function 2 · Queue 2</text></g>
-            <g><rect x="800" y="38" width="175" height="100" rx="18" fill="#142a43" stroke="#65e2e5"/><circle cx="828" cy="66" r="16" fill="#65e2e5"/><text x="828" y="71" text-anchor="middle" font-size="14" font-weight="800" fill="#08111f">4</text><text x="887" y="77" text-anchor="middle" font-size="16" font-weight="700" fill="#edf4ff">Copy complete</text><text x="887" y="103" text-anchor="middle" font-size="13" fill="#9aabc2">Function 3 · restart</text></g>
-            <text x="245" y="164" text-anchor="middle" font-size="12" fill="#9aabc2">backup event</text><text x="510" y="164" text-anchor="middle" font-size="12" fill="#9aabc2">start copy · move ID</text><text x="760" y="164" text-anchor="middle" font-size="12" fill="#9aabc2">copy event</text>
+            <g><rect x="25" y="38" width="170" height="100" rx="18" fill="var(--node-bg)" stroke="var(--blue)"/><circle cx="53" cy="66" r="16" fill="var(--blue)"/><text x="53" y="71" text-anchor="middle" font-size="14" font-weight="800" fill="var(--on-accent)">1</text><text x="110" y="77" text-anchor="middle" font-size="16" font-weight="700" fill="var(--text)">Start backup</text><text x="110" y="103" text-anchor="middle" font-size="13" fill="var(--muted)">Function 1 · 30 min</text></g>
+            <g><rect x="300" y="38" width="170" height="100" rx="18" fill="var(--node-bg)" stroke="var(--cyan)"/><circle cx="328" cy="66" r="16" fill="var(--cyan)"/><text x="328" y="71" text-anchor="middle" font-size="14" font-weight="800" fill="var(--on-accent)">2</text><text x="385" y="77" text-anchor="middle" font-size="16" font-weight="700" fill="var(--text)">Queue 1</text><text x="385" y="103" text-anchor="middle" font-size="13" fill="var(--muted)">Snapshot ID</text></g>
+            <g><rect x="550" y="38" width="170" height="100" rx="18" fill="var(--node-bg)" stroke="var(--blue)"/><circle cx="578" cy="66" r="16" fill="var(--blue)"/><text x="578" y="71" text-anchor="middle" font-size="14" font-weight="800" fill="var(--on-accent)">3</text><text x="635" y="77" text-anchor="middle" font-size="16" font-weight="700" fill="var(--text)">DR copy</text><text x="635" y="103" text-anchor="middle" font-size="13" fill="var(--muted)">Function 2 · Queue 2</text></g>
+            <g><rect x="800" y="38" width="175" height="100" rx="18" fill="var(--node-bg)" stroke="var(--cyan)"/><circle cx="828" cy="66" r="16" fill="var(--cyan)"/><text x="828" y="71" text-anchor="middle" font-size="14" font-weight="800" fill="var(--on-accent)">4</text><text x="887" y="77" text-anchor="middle" font-size="16" font-weight="700" fill="var(--text)">Copy complete</text><text x="887" y="103" text-anchor="middle" font-size="13" fill="var(--muted)">Function 3 · restart</text></g>
+            <text x="245" y="164" text-anchor="middle" font-size="12" fill="var(--muted)">backup event</text><text x="510" y="164" text-anchor="middle" font-size="12" fill="var(--muted)">start copy · move ID</text><text x="760" y="164" text-anchor="middle" font-size="12" fill="var(--muted)">copy event</text>
           </svg>
           <div class="dr-step-grid">
             <article class="dr-step"><h4>1 · Start backup</h4><ul><li>Function 1 starts a backup every 30 minutes.</li><li>The completion event provides the finished snapshot ID.</li></ul></article>
@@ -397,4 +398,5 @@
     </script>
       <!-- DR Architecture button - placed in same context as project mention -->
       <a class="open" href="../cloudops/">Back to CloudOps Portfolio ↗</a>
-    </body>
+      <script src="../theme.js" defer></script>
+</body>
