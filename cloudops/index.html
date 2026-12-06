@@ -140,6 +140,7 @@
     .project-feature { grid-column: 1 / -1; }
     .project-feature .project-intro { max-width: 900px; }
     .project-feature h3 { font-size: 1.25rem; }
+    .project-company { display: inline-block; margin-left: 9px; padding: 3px 9px; border: 1px solid rgba(101,226,229,.25); border-radius: 999px; color: var(--cyan); font-size: .68em; font-weight: 700; vertical-align: middle; white-space: nowrap; }
     .project-details { display: grid; grid-template-columns: 1.15fr .85fr; gap: 22px; margin-top: 22px; }
     .project-subhead { color: var(--text); font-size: .86rem; font-weight: 800; margin: 0 0 11px; }
     .workflow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
@@ -353,21 +354,26 @@
             <h3>NaviSite · Part of Accenture</h3>
             <div class="company">Cloud infrastructure, storage, and data protection</div>
             <ul>
-              <li>Support disaster recovery testing and recovery operations across AWS, OCI, and VMware environments.</li>
-              <li>Manage replication activities and support Zerto upgrades and related DR operations.</li>
-              <li>Assist with infrastructure protection, backup operations, troubleshooting, and recovery readiness.</li>
-              <li>Coordinate with cloud and network teams to resolve dependencies during DR activities.</li>
+              <li>Managed disaster recovery operations across AWS, OCI, VMware, and Azure, monitoring replication health and coordinating recovery activities across platforms.</li>
+              <li>Restored AWS servers from snapshots and managed AWS Elastic Disaster Recovery (AWS DRS); supported VMware recovery with Zerto.</li>
+              <li>Managed Azure Site Recovery (ASR) and used Commvault backups to restore protected workloads.</li>
+              <li>Investigated replication delays and failures, troubleshot recovery issues, and worked with platform teams to resolve blockers.</li>
+              <li>Configured workloads and cloud resources, and developed reusable deployment templates for consistent provisioning.</li>
+              <li>Planned, performed, and led disaster recovery tests, coordinating test execution and recovery validation.</li>
+              <li>Configured GitHub as an SSO identity for AWS Console access and built a GitHub-based pipeline to deploy resources into AWS.</li>
+              <li>Supported Jenkins CI/CD workflows and worked with Docker containers and Kubernetes environments for application deployment and operations.</li>
             </ul>
           </article>
           <article class="panel experience-card fade-up">
             <div class="role">Associate Engineer / Cloud Engineer</div>
-            <h3>NCS Technologies India Pvt. Ltd.</h3>
+            <h3>NCSI Technologies India Pvt Ltd</h3>
             <div class="company">Cloud infrastructure and operations</div>
             <ul>
-              <li>Managed AWS cloud infrastructure and operations, supporting compute, networking, storage, and database services.</li>
-              <li>Worked with EC2, Route 53, S3, RDS, VPC, EFS, FSx, Service Catalog, and CloudWatch.</li>
-              <li>Supported IAM administration, Security Hub, GuardDuty, AWS Config, and Active Directory role assignments.</li>
-              <li>Automated backup and patching activities to improve operational consistency.</li>
+              <li>Managed AWS and Azure cloud resources, including day-to-day workload configuration and infrastructure operations.</li>
+              <li>Investigated AWS Security Hub findings, coordinated remediation, and verified findings were resolved.</li>
+              <li>Developed reusable templates to make cloud resource deployment more consistent and repeatable.</li>
+              <li>Automated log collection from AWS services and forwarded the collected data to a centralized SIEM platform.</li>
+              <li>Supported cloud operations by troubleshooting resource and configuration issues across the managed environments.</li>
             </ul>
           </article>
         </div>
@@ -384,7 +390,7 @@
         <div class="projects-grid">
           <article class="panel project-card project-feature fade-up">
             <div class="project-mark">01</div>
-            <h3>Automated Snapshot Replication &amp; DR Retention</h3>
+            <h3>Automated Snapshot Replication &amp; DR Retention <span class="project-company">Accenture</span></h3>
             <p class="project-intro">Designed and implemented Python disaster recovery automation across AWS and OCI. AWS Backup replicates snapshots to a DR region while AWS Lambda and OCI Functions capture resource configuration in an S3 bucket there. Recovery scripts read that configuration, restore resources from DR snapshots, create a load balancer, register backend servers, and map production IPs to DR IPs.</p>
             <a class="btn btn-secondary" href="../dr-architecture/">View full DR architecture <span aria-hidden="true">↗</span></a>
             <div class="project-details">
@@ -408,7 +414,7 @@
           </article>
           <article class="panel project-card project-feature fade-up">
             <div class="project-mark">02</div>
-            <h3>Centralized Cloud Log Collection &amp; SIEM Integration</h3>
+            <h3>Centralized Cloud Log Collection &amp; SIEM Integration <span class="project-company">NCSI Technologies India Pvt Ltd</span></h3>
             <p class="project-intro">Developed an automation script at NCS Technologies to collect logs from multiple AWS security and infrastructure services and deliver them to a centralized Security Information and Event Management (SIEM) platform. The collection covered Web Application Firewall (WAF) activity, S3 bucket logs, CloudWatch logs, and AWS Lambda logs, helping bring operational and security telemetry together for centralized analysis.</p>
             <div class="project-details">
               <div>
